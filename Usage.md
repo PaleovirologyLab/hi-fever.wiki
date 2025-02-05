@@ -84,7 +84,7 @@ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/208/925/GCF_000208925.1_JCVI_ES
 
 >A text file containing ftp links for assemblies to process (default: 'ftp_list.txt'). Links to assemblies available from NCBI can be found on the [RefSeq](https://ftp.ncbi.nlm.nih.gov/genomes/refseq) and [GenBank](https://ftp.ncbi.nlm.nih.gov/genomes/genbank) ftp sites. For example `refseq/assembly_summary_refseq.txt` or `refseq/protozoa/assembly_summary.txt`.
 
-### Reciprocal database
+### Preparing a reciprocal database
 
 An essential step in `hi-fever` is the reciprocal DIAMOND search. There are three options of input databases that you can use for this step based on your research question and your computational resources:
 
@@ -128,7 +128,7 @@ diamond makedb --in U-RVDBv26.0-prot-clustered-minid0.98-cov0.90-relabelled.fast
 3. **Custom reciprocal database** (recomended only for users with previous knowledge about their EVEs): 
 `hi-fever`builts a reciprocal database a user-provided fasta file or a prebuilt diamond database (specified under the `--reciprocal_db` parameter). This is not recommended unless you already have a lot of information about the EVEs that you are searching for, as it will not easily distinguish between true EVEs and host cross-matches.
 
-## Example runs
+## Example commands
 Some example sets of parameters are shown below as a guide to how to customise your HI-FEVER run.
 
 A default run
