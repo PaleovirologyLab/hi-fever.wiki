@@ -34,5 +34,5 @@ hi-fever is based on the following libraries and programs directory along with t
 - Seqkit (https://bioinf.shenwei.me/seqkit/)
 - Bedtools (https://bedtools.readthedocs.io/en/latest/index.html)
 
-### Citation
+## Citation
 Cite our work at: Please cite (paper) when using HI-FEVER in your projects.
