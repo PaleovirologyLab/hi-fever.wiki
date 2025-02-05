@@ -64,7 +64,7 @@ cd ..
 nextflow main.nf -with-docker hi-fever
 ```
 
-###Docker installation for Mac (Arm64)
+### Docker installation for Mac (Arm64)
 
 To run hi-fever on macOS (arm64 architecture), first download and install [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
