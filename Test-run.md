@@ -9,9 +9,8 @@ Ensure the required files are in the hi-fever/data folder:
 * `MINI-nr_rep_seq-clustered_70id_80c_wtaxa.dmnd.tar.xz`: the minimal database built from the NCBI non-redundant database
 * `MINI_rvdbv28_wtaxa.dmnd.tar.xz`: the minimal database built from the RVDB database
 
-Unzip the reciprocal databases and taxonomy file with the following tar commands:
+Unzip the reciprocal databases with the following tar commands:
 ```
-tar -xf taxdump.tar.gz
 tar -xf MINI-nr_rep_seq-clustered_70id_80c_wtaxa.dmnd.tar.xz
 tar -xf MINI_rvdbv28_wtaxa.dmnd.tar.xz
 ```
