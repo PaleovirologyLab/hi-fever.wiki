@@ -61,6 +61,7 @@ A key advantage of HI-FEVER is the flexibility provided by parameter customisati
 HI-FEVER searches host genomes for matches against protein queries. As such, it requires a file providing the ftp list of genomes to be screened and a fasta file of protein queries. Examples of these files are below:
 
 **Query proteins**
+
 A FASTA file containing protein sequences to search for (default 'protein_query.fasta') e.g:
 
 ```
@@ -82,6 +83,7 @@ IATSCVDIRSMVHSNLHKINLSQRVYNFTFDKVIPRNFPVIQKDDINQFLFWARNRSINCFIDYTVPKIL
 
 
 **Host genomes**
+
 The host genomes file (default: `ftp_list.txt`) should be a list of links to genome assemblies to screen. Links to assemblies available from NCBI can be found on the [RefSeq](https://ftp.ncbi.nlm.nih.gov/genomes/refseq) and [GenBank](https://ftp.ncbi.nlm.nih.gov/genomes/genbank) ftp sites or in the ftp tab on the NCBI genome page.
 
 ```
