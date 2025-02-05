@@ -88,12 +88,12 @@ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/208/925/GCF_000208925.1_JCVI_ES
 
 An essential step in `hi-fever` is the reciprocal DIAMOND search. There are three options of input databases that you can use for this step based on your research question and your computational resources:
 
-####1. **Minimal reciprocal database** (recommended for most users, requires ~3GB of storage space)
+1. **Minimal reciprocal database** (recommended for most users, requires ~3GB of storage space)
 
 By default, `hi-fever` includes a reciprocal database (`hi-fever/data/minimal_reciprocal.dmnd`) with the most frequent and informative hits you can get while searching for EVEs in vertebrate genomes. We provide it as an alternative to the full NCBI non reduntand protein database (`nr`) and Reference Virus Database (`RVDB`). which normally require >100GB of storage space. Whilst we have made all efforts to preserve a diversity of informative proteins in the minimal reciprocal database, there is a chance that the closest EVE match will not be represented.
 
 
-####2. **Full reciprocal databases** (recommended for large workstations and cluster computers, requires ~115 GB of storage space)
+2. **Full reciprocal databases** (recommended for large workstations and cluster computers, requires ~115 GB of storage space)
 
 Download the latest version of both the NCBI nr database and RVDB proteins database for the most accurate EVE annotations using:
 
@@ -125,7 +125,7 @@ diamond makedb --in U-RVDBv26.0-prot-clustered-minid0.98-cov0.90-relabelled.fast
     The commands above offer a template for downloading and formatting these databases, though it is recommended to edit them to install the most recent database releases. These commands require the diamond and mmseqs, both of which are provided in the conda environment distributed with HI-FEVER.
 
 
-####3. **Custom reciprocal database** (recomended only for users with previous knowledge about their EVEs): 
+3. **Custom reciprocal database** (recomended only for users with previous knowledge about their EVEs): 
 `hi-fever`builts a reciprocal database a user-provided fasta file or a prebuilt diamond database (specified under the `--reciprocal_db` parameter). This is not recommended unless you already have a lot of information about the EVEs that you are searching for, as it will not easily distinguish between true EVEs and host cross-matches.
 
 ## Example runs
