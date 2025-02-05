@@ -1,13 +1,11 @@
-## Usage
-
-### Inputs 
+## Inputs 
 - **Query proteins:** The viral proteins that you want to search for in the host genomes. You can provide it as a `.fasta` file or diamond database (`.dmnd`) built from your query proteins. The workflow will automatically detect the type of file you provide.
 - **Host genome(s):** The genomes you would like to screen. Provide a custom `ftp` file in plain text (example at `data/ftp_list.txt`)
 - **E-mail (`--email`):** users need to provide an email in that is used to fetch the NCBI-database with `Efetch` in order to get taxonomical information about the protein hits and the host genomes.
 - **Proteins for reciprocal search:** `hi-fever` performs a second DIAMOND search to expand on the annotation of the EVE candidates. A default reciprocal database is provided at `data/minimal_reciprocal.dmnd`.
 - **Output directory `--outdir`:** Provide a name for folder where results will be stored. Default to `hi-fever/output`
 
-### Outputs 
+## Outputs 
 HI-FEVER creates 2 folders in the `--outputdir`:
 
 **Sequences (`fastas` folder):**
@@ -29,7 +27,7 @@ HI-FEVER creates 2 folders in the `--outputdir`:
 - `reciprocal-*-matches.dmnd.tsv` results of the reciprocal DIAMOND searches of candidate EVEs against reciprocal databases. There will be one result file for each reciprocal database search.
 - `taxonomy_table.tsv` taxonomy data for every genome assembly and reciprocal hit from the HI-FEVER run
 
-### Parameters
+## Parameters
 - `--query_file_aa data/circoviridae.fa`: Custom protein query file in fasta format (default: protein_query.fasta)
 - `--ftp_file data/assemblies.txt`: Custom ftp file in plain text (default: ftp_list.txt)
 - `--reciprocal_db file custom.dmnd`: File with proteins or database used during the reciprocal search (default: minimal_reciprocal.dmnd)
@@ -49,12 +47,11 @@ HI-FEVER creates 2 folders in the `--outputdir`:
 - `-with-report report.html`: Create Nextflow html workflow report (includes run time, user information, task metadata, and CPU, memory, and I/O usage)
 
 
-## Examples
-### Input examples
+## Example inputs
 
 HI-FEVER searches host genomes for matches against protein queries. As such, it requires a file providing the ftp list of genomes to be screened and a fasta file of protein queries. Examples of these files are below:
 
-#### Query proteins
+### Query proteins
 A FASTA file containing protein sequences (default 'protein_query.fasta') e.g:
 
 ```
@@ -75,7 +72,7 @@ IATSCVDIRSMVHSNLHKINLSQRVYNFTFDKVIPRNFPVIQKDDINQFLFWARNRSINCFIDYTVPKIL
 ```
 
 
-#### Host genomes
+### Host genomes
 The host genomes file (`assemblies.ftps`) should be a list of links to genome assemblies:
 
 ```
@@ -87,16 +84,16 @@ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/208/925/GCF_000208925.1_JCVI_ES
 
 >A text file containing ftp links for assemblies to process (default: 'ftp_list.txt'). Links to assemblies available from NCBI can be found on the [RefSeq](https://ftp.ncbi.nlm.nih.gov/genomes/refseq) and [GenBank](https://ftp.ncbi.nlm.nih.gov/genomes/genbank) ftp sites. For example `refseq/assembly_summary_refseq.txt` or `refseq/protozoa/assembly_summary.txt`.
 
-#### Reciprocal database
+### Reciprocal database
 
 An essential step in `hi-fever` is the reciprocal DIAMOND search. There are three options of input databases that you can use for this step based on your research question and your computational resources:
 
-1. **Minimal reciprocal database** (recommended for most users, requires ~3GB of storage space)
+####1. **Minimal reciprocal database** (recommended for most users, requires ~3GB of storage space)
 
 By default, `hi-fever` includes a reciprocal database (`hi-fever/data/minimal_reciprocal.dmnd`) with the most frequent and informative hits you can get while searching for EVEs in vertebrate genomes. We provide it as an alternative to the full NCBI non reduntand protein database (`nr`) and Reference Virus Database (`RVDB`). which normally require >100GB of storage space. Whilst we have made all efforts to preserve a diversity of informative proteins in the minimal reciprocal database, there is a chance that the closest EVE match will not be represented.
 
 
-2. **Full reciprocal databases** (recommended for large workstations and cluster computers, requires ~115 GB of storage space)
+####2. **Full reciprocal databases** (recommended for large workstations and cluster computers, requires ~115 GB of storage space)
 
 Download the latest version of both the NCBI nr database and RVDB proteins database for the most accurate EVE annotations using:
 
@@ -128,10 +125,10 @@ diamond makedb --in U-RVDBv26.0-prot-clustered-minid0.98-cov0.90-relabelled.fast
     The commands above offer a template for downloading and formatting these databases, though it is recommended to edit them to install the most recent database releases. These commands require the diamond and mmseqs, both of which are provided in the conda environment distributed with HI-FEVER.
 
 
-3. **Custom reciprocal database** (recomended only for users with previous knowledge about their EVEs): 
+####3. **Custom reciprocal database** (recomended only for users with previous knowledge about their EVEs): 
 `hi-fever`builts a reciprocal database a user-provided fasta file or a prebuilt diamond database (specified under the `--reciprocal_db` parameter). This is not recommended unless you already have a lot of information about the EVEs that you are searching for, as it will not easily distinguish between true EVEs and host cross-matches.
 
-### Example runs
+## Example runs
 Some example sets of parameters are shown below as a guide to how to customise your HI-FEVER run.
 
 A default run
