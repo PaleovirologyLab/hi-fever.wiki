@@ -6,7 +6,7 @@ First, clone the `hi-fever` repository from GitHub:
 gh repo clone Paleovirology/hi-fever
 ```
 
-### Conda installation
+### Conda installation (LINUX/Windows)
 
 Once you have cloned the repository, the simplest way to run `hi-fever` is to create a conda environment using the `environment.yml` file to install of the dependencies including Nextflow.
 
@@ -36,8 +36,8 @@ To run the `Conda` environment on compute nodes, a template SLURM script is prov
 sbatch cluster-hi-fever.slurm
 ```
 
-### Docker image 
-When working on MAC computers or a cloud environment you might want to create a singularity image. If working on a MAC with the arm64 architecture (M1 chip, 2020 onwards) please follow the instructions in [#19](/../../issues/19).
+### Docker image (LINUX)
+When working on a cloud environment you might want to create a singularity image. If working on a MAC with the arm64 architecture (M1 chip, 2020 onwards) please follow the Mac-specific instructions in the next section.
 
 **Requirements:**
 - Nextflow: can be installed via [this link](https://www.nextflow.io/docs/latest/getstarted.html). It should also be added to your `$PATH`.
