@@ -1,6 +1,4 @@
-## Installation
-
-First, clone the `hi-fever` repository from GitHub:
+To begin, clone the `hi-fever` repository from GitHub:
 
 ```
 gh repo clone Paleovirology/hi-fever
