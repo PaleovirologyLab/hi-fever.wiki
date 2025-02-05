@@ -29,7 +29,7 @@ HI-FEVER creates 2 folders in the `--outputdir`:
 ## Parameters
 A key advantage of HI-FEVER is the flexibility provided by parameter customisation. Example combinations of parameters for different research scopes and scenarios can be found in [example commands](https://github.com/PaleovirologyLab/hi-fever/wiki/Usage#example-commands).
 
-INPUTS AND OUTPUTS
+**Inputs and outputs**
 - `--query_file_aa data/circoviridae.fa`: Custom protein query file in fasta format (default: protein_query.fasta)
 - `--ftp_file data/assemblies.txt`: Custom ftp file in plain text (default: ftp_list.txt)
 - `--email john.smith@email.com`: Email address required for efetching taxonomy data from NCBI (REQUIRED)
@@ -37,22 +37,22 @@ INPUTS AND OUTPUTS
 - `--outdir herpesviridae_vs_tarsier`: Name of output directory (default: hifever_output)
 - `-with-report report.html`: Create Nextflow html workflow report (includes run time, user information, task metadata, and CPU, memory, and I/O usage)
 
-QUERY CLUSTERING
+**Query clustering**
 - `--mmseqs_minseqid 0.70`: Sequence identity threshold for clustering of the protein query (default: 0.95 = 95%). Input protein queries are clustered prior to the search to avoid redundant searches of highly identical proteins
 - `--mmseqs_cover 0.80`: Minimum percentage of cluster member sequence length that must overlap with the representative sequence (default: 0.90 = 90%)
 
-DIAMOND SEARCH SETTINGS
+**Diamond search settings**
 - `--diamond_forks 8`: DIAMOND fork count. By default Nextflow attempts to run all available forward DIAMOND tasks in parallel (one for each currently downloaded assembly), which can lead to overuse of memory resources and job termination. On local machines and clusters, it is therefore suggested to limit the number of parallel DIAMOND tasks (i.e., "forks") allowed at once. For setting the value, we recommend total cores / 12. Note that this does not affect the reciprocal DIAMOND search, which uses all available CPUs in a single process (default: 4 for cluster workflow)
 - `--diamond_mode ultra-sensitive`: [DIAMOND sensitivity](https://github.com/bbuchfink/diamond/wiki/3.-Command-line-options#sensitivity-modes) (default: very-sensitive)
 - `--diamond_matrix BLOSUM45`: [DIAMOND substitution matrix](https://github.com/bbuchfink/diamond/wiki/3.-Command-line-options#alignment-options) (default: BLOSUM62)
 - `chunk_size 10000`: Size of host genome to process per DIAMOND forward search (default: 50000). Reducing this number will return more hits but take longer
 
-EVE SEARCH SETTINGS
+**EVE criteria settings**
 - `--interval 500`: Maximum interval length allowed between features in the context FASTA (default: 1000). This parameter modifies the allowed distance between DIAMOND hits before they are merged and counted as one contiguous hit
 - `--flank 5000`: Maximum length of (available) flanking sequence to add upstream and downstream of detected features in the context FASTA (default: 3000). This parameter allows you to modify how much host sequence upstream and downstream of the DIAMOND hits you would like to extract and keep for downstream analysis.
 - `--orf_size_nt 300`: Minimum length of extracted ORFs, in nucleotides (default: 150). This parameter allows you to alter the size threshold used when searching for ORFs within EVE hits
 
-GENEWISE SETTINGS
+**Genewise settings**
 - `--stop_task soft-mask`: Modify in-frame STOP codons in the Genewise coding DNA sequence output (default: remove). Options: remove [delete in-frame STOPs from the coding sequence], soft-mask [convert in-frame STOPs to lowercase
 - `--pairs_per_task 100`: Subset ($n$) of total loci count ($N$) processed by each Genewise task. To ensure equivalent workload across tasks and a high level of parallelisation, Genewise operations are split into $T$ tasks, where $T = N/n$ (default: 500)
 - `--genewise_matrix BLOSUM45`: Genewise substitution matrix (default: BLOSUM62). Options: BLOSUM80, BLOSUM62, BLOSUM45, BLOSUM30
@@ -60,7 +60,7 @@ GENEWISE SETTINGS
 ## Example inputs
 HI-FEVER searches host genomes for matches against protein queries. As such, it requires a file providing the ftp list of genomes to be screened and a fasta file of protein queries. Examples of these files are below:
 
-### Query proteins
+**Query proteins**
 A FASTA file containing protein sequences to search for (default 'protein_query.fasta') e.g:
 
 ```
@@ -81,7 +81,7 @@ IATSCVDIRSMVHSNLHKINLSQRVYNFTFDKVIPRNFPVIQKDDINQFLFWARNRSINCFIDYTVPKIL
 ```
 
 
-### Host genomes
+**Host genomes**
 The host genomes file (default: `ftp_list.txt`) should be a list of links to genome assemblies to screen. Links to assemblies available from NCBI can be found on the [RefSeq](https://ftp.ncbi.nlm.nih.gov/genomes/refseq) and [GenBank](https://ftp.ncbi.nlm.nih.gov/genomes/genbank) ftp sites or in the ftp tab on the NCBI genome page.
 
 ```
