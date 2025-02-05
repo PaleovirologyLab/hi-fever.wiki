@@ -92,7 +92,7 @@ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/208/925/GCF_000208925.1_JCVI_ES
 ```
 
 
-### Preparing a reciprocal database
+## Preparing a reciprocal database
 
 An essential step in `hi-fever` is the reciprocal DIAMOND search. There are three options of input databases that you can use for this step based on your research question and your computational resources:
 
