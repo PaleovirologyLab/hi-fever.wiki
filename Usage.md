@@ -1,9 +1,10 @@
 ## Inputs 
-- **Query proteins:** The viral proteins that you want to search for in the host genomes. You can provide it as a `.fasta` file or diamond database (`.dmnd`) built from your query proteins. The workflow will automatically detect the type of file you provide.
-- **Host genome(s):** The genomes you would like to screen. Provide a custom `ftp` file in plain text (example at `data/ftp_list.txt`)
+- **Path to data directory (`--data_path`):** Path to the directory with your input files.
+- **Query proteins (`--query_file_aa`):** The viral proteins that you want to search for in the host genomes. You can provide it as a `.fasta` file or diamond database (`.dmnd`) built from your query proteins. The workflow will automatically detect the type of file you provide.
+- **Host genome(s) (`--ftp_file`):** The genomes you would like to screen. Provide a custom `ftp` file in plain text (example at `data/ftp_list.txt`)
 - **E-mail (`--email`):** users need to provide an email in that is used to fetch the NCBI-database with `Efetch` in order to get taxonomical information about the protein hits and the host genomes.
-- **Proteins for reciprocal search:** `hi-fever` performs a second DIAMOND search to expand on the annotation of the EVE candidates. A default reciprocal database is provided at `data/minimal_reciprocal.dmnd`.
-- **Output directory `--outdir`:** Provide a name for folder where results will be stored. Default to `hi-fever/output`
+- **Proteins for reciprocal search (`--reciprocal_nr_db` and `--reciprocal_rvdb_db`):** HI-FEVER performs a second DIAMOND search to expand on the annotation of the EVE candidates. By default, HI-FEVER runs reciprocal searches against two databases that should be provided at `data/MINI-nr_rep_seq-clustered_70id_80c_wtaxa.dmnd` and `data/MINI_rvdbv28_wtaxa.dmnd` (download them from [OSF](https://osf.io/y357r/)).
+- **Output directory (`--outdir`):** Provide a name for folder where results will be stored. Default to `hi-fever/output`
 
 ## Outputs 
 HI-FEVER creates 2 folders in the `--outputdir`:
