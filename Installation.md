@@ -33,14 +33,6 @@ pixi run nextflow main.nf [args]... -profile apptainer
 * This has a fixed version of Nextflow & Apptainer, which can be edited via the pixi.toml file, if new features are needed
 * When pixi solves the environment it also creates a pixi.lock file, which pins down all the other dependencies to exact versions. If someone else builds the environment when a lock file is present, it doesn't need to solve the environment & will just use the solution the lock file. Thus pixi installation is a really good way for users to ensure the exact same runtime environment is present on their system. If you change the toml, the lock file will also be updated on the next environment solve, so it should always be git tracked alongside the latest pixi.toml.
 
-**Using a job-scheduler**
-
-On HPC clusters a job scheduler such as SLURM is usually installed.
-To run the `Pixi` environment on compute nodes, a template SLURM script is provided (`cluster-hi-fever.slurm`). To submit on a cluster:
-
-```
-sbatch cluster-hi-fever.slurm
-```
 
 ### Docker installation for Mac (Arm64)
 
@@ -89,6 +81,34 @@ nextflow main.nf ...
 docker cp <container ID>:/analysis/<path to file or folder> .
 ```
 
+## Alternative installation methods
+Aside from the recommended installation methods above, there are alternative installation methods provided below:
+
+### Conda installation (LINUX/Windows)
+**Requirements:** If conda is not installed in your work station, install it from [here](https://docs.conda.io/en/latest/miniconda.html#linux-installers).
+To run hi-fever using the conda package manager (without pixi), we have provided an environment.yml file in the `hi-fever/docker` directory. This will install the dependencies required by HI-FEVER.
+
+1. Create the `hi-fever` environment:
+```
+conda env create -f docker/environment.yml
+```
+2. Activate the environment: 
+```
+conda activate hi-fever
+```
+3. Run the workflow:
+```
+nextflow main.nf [args]...
+```
+
+**Using a job-scheduler**
+
+On HPC clusters a job scheduler such as SLURM is usually installed.
+To run the `Pixi` environment on compute nodes, a template SLURM script is provided (`cluster-hi-fever.slurm`). To submit on a cluster:
+
+```
+sbatch cluster-hi-fever.slurm
+```
 
 ### Docker image (LINUX)
 When working on a cloud environment you might want to create a singularity image. If working on a MAC with the arm64 architecture (M1 chip, 2020 onwards) please follow the Mac-specific instructions in the previous section.
