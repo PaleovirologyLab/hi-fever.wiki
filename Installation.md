@@ -18,8 +18,10 @@ curl -fsSL https://pixi.sh/install.sh | sh
 pixi install
 ```
 
-3. (Optional) Verify the installation by running a test. Download all files from the [sample run](https://osf.io/y357r/files/osfstorage) folder in our OSF repository into the hi-fever/data directory and run the following command:
+3. (Optional) Verify the installation by running a test. Download all files from the [sample run](https://osf.io/y357r/files/osfstorage) folder in our OSF repository into the hi-fever/data directory.  Run the following commands to unzip the diamond databases and test HI-FEVER:
 ```
+tar -xf MINI-nr_rep_seq-clustered_70id_80c_wtaxa.dmnd.tar.xz
+tar -xf MINI_rvdbv28_wtaxa.dmnd.tar.xz
 pixi run test
 ```
 
