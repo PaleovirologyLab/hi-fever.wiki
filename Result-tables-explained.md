@@ -38,6 +38,14 @@ Recommended as the starting point for interpreting results, this table summarise
 | assembly  | The host assembly where the EVE candidate was found   |
 | hostName  |  The common name of the host where the EVE candidate was found  |
 
+### Example
+**Note**: Each row in this table correspond to a single EVE candidate. 
+The `query_locus` column determines the genomic location of the element by specifying the contig and the start and end positions — e.g.,  `CM054434.2:106647871-106648203` correspond to an EVE in the contig `CM054434.2` from the nucleotides `106647871-106648203` in the Pan troglodytes assembly ` GCA_028858775.2`
+```
+query_locus     n_hits_nr       mean_bitscore_nr        mean_hit_length_nr      best_bitscore_nr        common_title_nr n_eukaryot_hits_nr         n_virus_hits_nr best_title_nr   best_hit_len_nr n_species_nr    n_hits_rvdb     mean_bitscore_rvdb      mean_hit_length_rvdb    best_bitscore_rvdb common_title_rvdb       n_eukaryot_hits_rvdb    n_virus_hits_rvdb       n_retros        rvdb_fams       rvdb_kings      best_title_rvdb    best_hit_len_rvdb       best_hit_fam    n_species_rvdb  element_type    introns frameshifts     stop_codons     peptide_len        assembly        hostName
+CM054434.2:106647871-106648203  10.0    146.4   110.6   159.0   ankyrin repeat domain-containing protein 34A    10.0    0.0     ankyrin repeat domain-containing protein 34A       111.0   10.0    10.0    58.2    109.4   63.5    ankyrin repeat protein  0.0     10.0    0.0     Mimiviridae|nan    Bamfordvirae    ankyrin repeat protein  110.0   nan     7.0     likely-bamfordviridae   0       0       0       343     GCA_028858775.2    Pan troglodytes
+CM054434.2:114315519-114315671  10.0    100.61  51.0    109.0   transcription termination factor 2 isoform      9.0     0.0     transcription termination factor 2 isoform 51.0    9.0     10.0    56.89   48.8    58.2    GTA     0.0     10.0    0.0     Baculoviridae|Phycodnaviridae      Bamfordvirae    hypothetical protein    50.0    Phycodnaviridae 10.0    likely-bamfordviridae   5       0       0       259     GCA_028858775.2    Pan troglodytes
+```
 # Information on the EVE candidates
 ## Reciprocal-rvdb-matches / Reciprocal-nr-matches
 These tables list the full results from the DIAMOND reciprocal searches of each candidate EVE locus. One table reports hits from the RVDB database, whilst the other lists hits from the NCBI nr database. When using custom databases and searches, different numbers of files will be generated based on the number of reciprocal searches undertaken.
