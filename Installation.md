@@ -4,62 +4,37 @@ To begin, clone the `hi-fever` repository from GitHub:
 gh repo clone Paleovirology/hi-fever
 ```
 
-### Conda installation (LINUX/Windows)
+### Pixi installation (LINUX/Windows)
 
-Once you have cloned the repository, the simplest way to run `hi-fever` is to create a conda environment using the `environment.yml` file to install of the dependencies including Nextflow.
+Once you have cloned the repository, the simplest way to run `hi-fever` is to install dependencies and run the workflow using [pixi](https://pixi.sh/latest/). On LINUX this can be done in the terminal and on Windows it can be done through the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install).
 
-**Requirements:** If conda is not installed in your work station, install it from [here](https://docs.conda.io/en/latest/miniconda.html#linux-installers).
-
-1. Create the `hi-fever` environment:
+1. Install Pixi:
 ```
-conda env create -f environment.yml
+curl -fsSL https://pixi.sh/install.sh | sh
 ```
 
-2. Activate the environment: 
+2. Install the dependencies for HI-FEVER:
 ```
-conda activate hi-fever
+pixi install
 ```
 
-3. Run the workflow:
+3. (Optional) Verify the installation by running a test. Download all files from the [sample run](https://osf.io/y357r/files/osfstorage) folder in our OSF repository into the hi-fever/data directory and run the following command:
 ```
-nextflow main.nf
+pixi run test
+```
+
+4. Run the HI-FEVER workflow
+```
+pixi run nextflow main.nf [args]...
 ```
 
 **Optional: Conda via job-scheduler**
 
 On HPC clusters a job scheduler such as SLURM is usually installed.
-To run the `Conda` environment on compute nodes, a template SLURM script is provided (`cluster-hi-fever.slurm`). To submit on a cluster:
+To run the `Pixi` environment on compute nodes, a template SLURM script is provided (`cluster-hi-fever.slurm`). To submit on a cluster:
 
 ```
 sbatch cluster-hi-fever.slurm
-```
-
-### Docker image (LINUX)
-When working on a cloud environment you might want to create a singularity image. If working on a MAC with the arm64 architecture (M1 chip, 2020 onwards) please follow the Mac-specific instructions in the next section.
-
-**Requirements:**
-- Nextflow: can be installed via [this link](https://www.nextflow.io/docs/latest/getstarted.html). It should also be added to your `$PATH`.
-- Docker Engine: can be installed, for ubuntu from [here](https://docs.docker.com/engine/install/ubuntu). Confirm that the the installation is working running `sudo docker run hello-world`.
-
-1. Configure Docker to run as a non-root user:
-```
-sudo groupadd docker
-sudo usermod -aG docker $USER
-newgrp docker
-docker run hello-world
-```
-
-2. Build and check the hi-fever Docker image:
-```
-cd docker
-docker build -t hi-fever .
-docker images
-cd ..
-```
-
-3. Run the workflow:
-```
-nextflow main.nf -with-docker hi-fever
 ```
 
 ### Docker installation for Mac (Arm64)
@@ -108,3 +83,34 @@ nextflow main.nf ...
 ```
 docker cp <container ID>:/analysis/<path to file or folder> .
 ```
+
+
+### Docker image (LINUX)
+When working on a cloud environment you might want to create a singularity image. If working on a MAC with the arm64 architecture (M1 chip, 2020 onwards) please follow the Mac-specific instructions in the previous section.
+
+**Requirements:**
+- Nextflow: can be installed via [this link](https://www.nextflow.io/docs/latest/getstarted.html). It should also be added to your `$PATH`.
+- Docker Engine: can be installed, for ubuntu from [here](https://docs.docker.com/engine/install/ubuntu). Confirm that the the installation is working running `sudo docker run hello-world`.
+
+1. Configure Docker to run as a non-root user:
+```
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+docker run hello-world
+```
+
+2. Build and check the hi-fever Docker image:
+```
+cd docker
+docker build -t hi-fever .
+docker images
+cd ..
+```
+
+3. Run the workflow:
+```
+nextflow main.nf -with-docker hi-fever
+```
+
+
