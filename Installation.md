@@ -23,12 +23,17 @@ pixi install
 pixi run test
 ```
 
-4. Run the HI-FEVER workflow
+4. Run the HI-FEVER workflow. This can be done either through apptainer (add `-profile apptainer`) or conda (add `-profile conda`).
 ```
-pixi run nextflow main.nf [args]...
+pixi run nextflow main.nf [args]... -profile apptainer
 ```
 
-**Optional: Conda via job-scheduler**
+#### Pixi notes
+* Running pixi install, or any command that needs the pixi environment (such as pixi shell or pixi run) will install the environment to a hidden software environment folder in the repository (.pixi folder)
+* This has a fixed version of Nextflow & Apptainer, which can be edited via the pixi.toml file, if new features are needed
+* When pixi solves the environment it also creates a pixi.lock file, which pins down all the other dependencies to exact versions. If someone else builds the environment when a lock file is present, it doesn't need to solve the environment & will just use the solution the lock file. Thus pixi installation is a really good way for users to ensure the exact same runtime environment is present on their system. If you change the toml, the lock file will also be updated on the next environment solve, so it should always be git tracked alongside the latest pixi.toml.
+
+**Using a job-scheduler**
 
 On HPC clusters a job scheduler such as SLURM is usually installed.
 To run the `Pixi` environment on compute nodes, a template SLURM script is provided (`cluster-hi-fever.slurm`). To submit on a cluster:
