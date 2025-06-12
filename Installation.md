@@ -25,7 +25,7 @@ tar -xf MINI_rvdbv28_wtaxa.dmnd.tar.xz
 pixi run test
 ```
 
-4. Run the HI-FEVER workflow. This can be done either through apptainer (add `-profile apptainer`) or conda (add `-profile conda`).
+4. Run the HI-FEVER workflow. This can be done either through apptainer (add `-profile apptainer`: recommended) or conda (add `-profile conda`).
 ```
 pixi run nextflow main.nf [args]... -profile apptainer
 ```
