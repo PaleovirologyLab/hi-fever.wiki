@@ -18,9 +18,8 @@ HI-FEVER provides a variety of output information about candidate EVEs, suited t
 - Metadata & statistics of the genome assemblies screened
 
 ## Acknowledgements
-Here we should inclide the libraries, the programs that we use, and the citation to the paper:
 
-hi-fever is based on the following libraries and programs directory along with their license:
+HI-FEVER is based on the following libraries and programs directory along with their license:
 - Biopython (https://biopython.org/)
 - Seqtk (https://github.com/lh3/seqtk)
 - DIAMOND (https://github.com/bbuchfink/diamond)
