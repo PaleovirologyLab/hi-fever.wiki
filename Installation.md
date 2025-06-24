@@ -4,6 +4,9 @@ To begin, clone the `hi-fever` repository from GitHub:
 git clone https://github.com/PaleovirologyLab/hi-fever.git
 ```
 
+HI-FEVER also requires a conda installation which can be downloaded from [here](https://docs.conda.io/en/latest/miniconda.html#linux-installers).
+
+
 ### Pixi installation - LINUX/Windows/Mac (OSX-64)
 
 Once you have cloned the repository, the simplest way to run `hi-fever` is to install dependencies and run the workflow using [pixi](https://pixi.sh/latest/). On LINUX and Mac this can be done in the terminal and on Windows it can be done through the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install).
