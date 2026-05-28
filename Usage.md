@@ -1,10 +1,10 @@
 ## Inputs 
 - **Path to data directory (`--data_path`):** Path to the directory with your input files.
 - **Query proteins (`--query_file_aa`):** The viral proteins that you want to search for in the host genomes. You can provide it as a `.fasta` file or diamond database (`.dmnd`) built from your query proteins. The workflow will automatically detect the type of file you provide.
-- **Host genome(s) (`--ftp_file`):** The genomes you would like to screen. Provide a custom `ftp` file in plain text (example at `data/ftp_list.txt`)
 - **E-mail (`--email`):** users need to provide an email in that is used to fetch the NCBI-database with `Efetch` in order to get taxonomical information about the protein hits and the host genomes.
 - **Proteins for reciprocal search (`--reciprocal_nr_db` and `--reciprocal_rvdb_db`):** HI-FEVER performs a second DIAMOND search to expand on the annotation of the EVE candidates. By default, HI-FEVER runs reciprocal searches against two databases that should be provided at `data/MINI-nr_rep_seq-clustered_70id_80c_wtaxa.dmnd` and `data/MINI_rvdbv28_wtaxa.dmnd` (download them from [OSF](https://osf.io/y357r/)).
 - **Output directory (`--outdir`):** Provide a name for folder where results will be stored. Default to `hi-fever/output`
+- **File(s) to screen for EVEs (`--ftp_file` OR `--assembly-file`):** NCBI genomes (ftp links listed in a `.txt` file) or local files (`.fasta`, `.fna`, `.fa` or `.gz` format) to screen for EVEs.
 
 ## Outputs 
 HI-FEVER creates 2 folders in the `--outputdir`:
@@ -32,7 +32,8 @@ A key advantage of HI-FEVER is the flexibility provided by parameter customisati
 
 **Inputs and outputs**
 - `--query_file_aa data/circoviridae.fa`: Custom protein query file in fasta format (default: protein_query.fasta)
-- `--ftp_file data/assemblies.txt`: Custom ftp file in plain text (default: ftp_list.txt)
+- `--ftp_file data/assemblies.txt`: Custom ftp file in plain text (default: ftp_list.txt). Only use with the `--assembly_mode ftp` option.
+- `--assembly_file data/dna.fasta`: Local fasta file in .fasta, .fna, .fa or .gz format. Only use with the `--assembly_mode local` option.
 - `--email john.smith@email.com`: Email address required for efetching taxonomy data from NCBI (REQUIRED)
 - `--reciprocal_db file custom.dmnd`: File with proteins or database used during the reciprocal search (default: minimal_reciprocal.dmnd)
 - `--outdir herpesviridae_vs_tarsier`: Name of output directory (default: hifever_output)
@@ -57,6 +58,11 @@ A key advantage of HI-FEVER is the flexibility provided by parameter customisati
 - `--stop_task soft-mask`: Modify in-frame STOP codons in the Genewise coding DNA sequence output (default: remove). Options: remove [delete in-frame STOPs from the coding sequence], soft-mask [convert in-frame STOPs to lowercase
 - `--pairs_per_task 100`: Subset ($n$) of total loci count ($N$) processed by each Genewise task. To ensure equivalent workload across tasks and a high level of parallelisation, Genewise operations are split into $T$ tasks, where $T = N/n$ (default: 500)
 - `--genewise_matrix BLOSUM45`: Genewise substitution matrix (default: BLOSUM62). Options: BLOSUM80, BLOSUM62, BLOSUM45, BLOSUM30
+
+
+**Running a local search**
+
+When screening a local `.fasta`, `.fna`, `.fa`, or `.gz` file, you need the local file(s) to screen and an optional metadata file. The metadata file should be formatted as  a tab-separated file with two columns: `hostName`, `assembly_id`. If a metadata file is not provided, the `--allow_missing_taxonomy true` parameter must be added to the HI-FEVER command.
 
 ## Example inputs
 HI-FEVER searches host genomes for matches against protein queries. As such, it requires a file providing the ftp list of genomes to be screened and a fasta file of protein queries. Examples of these files are below:
@@ -93,7 +99,6 @@ https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/023/065/795/GCA_023065795.1_ASM2306
 https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/208/925/GCF_000208925.1_JCVI_ESG2_1.0
 
 ```
-
 
 ## Preparing a reciprocal database
 
@@ -179,4 +184,14 @@ nextflow main.nf --query_file_aa viruses.fasta --ftp_file genomes.txt --outdir h
 Returning longer candidate EVEs by merging more distant neigboring hits and returning longer flanking sequences. Suitable when searching for multiple protein integrations from one virus eg. proviruses.
 ```
 nextflow main.nf --query_file_aa viruses.fasta --ftp_file genomes.txt --outdir hi_fever_results --interval 3000 --flank 5000
+```
+
+Screening a local file
+```
+nextflow main.nf --assembly_mode local --assembly_file "dna.fasta" --query_file_aa 20_per_fam_no_retro.fasta
+```
+
+Screening multiple local files
+```
+nextflow main.nf --assembly_mode local --assembly_file "assemblies/*.fna.gz" --query_file_aa 20_per_fam_no_retro.fasta
 ```
